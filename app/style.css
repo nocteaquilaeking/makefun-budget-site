@@ -1,0 +1,307 @@
+/* Hearth & Ledger — a printed household ledger, set for the screen.
+   Cream paper, deep green ink, brass rules, red ink for trouble.
+   Serif display type, tabular numerals everywhere money appears. */
+
+:root {
+  --paper: #f6f1e5;
+  --panel: #fffdf4;
+  --panel-alt: #efe8d5;
+  --ink: #26331f;
+  --ink-soft: #5a6650;
+  --green: #2e5d3a;
+  --green-deep: #1f4229;
+  --sage: #6d8f3f;
+  --brass: #c98a2d;
+  --red: #b3402a;
+  --rule: #d9cfb4;
+  --rule-dark: #b7ab8a;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, h3, .brand-name, .kpi-value, .figure {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+
+a { color: var(--green); }
+
+.num, td.num, .kpi-value, input[type="number"] { font-variant-numeric: tabular-nums; }
+
+/* ---- masthead ---- */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: 16px 28px 12px;
+  border-bottom: 3px double var(--rule-dark);
+  background: var(--panel);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--green-deep);
+}
+
+.brand-mark { width: 40px; height: 40px; color: var(--brass); flex: none; }
+.brand-name { font-size: 26px; font-weight: 700; letter-spacing: 0.01em; display: block; line-height: 1.1; }
+.brand-amp { color: var(--brass); }
+.brand-sub { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink-soft); }
+
+.mainnav { display: flex; flex-wrap: wrap; gap: 4px; }
+.mainnav a {
+  text-decoration: none;
+  color: var(--ink);
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 15px;
+  border: 1px solid transparent;
+}
+.mainnav a:hover { border-color: var(--rule-dark); }
+.mainnav a.active {
+  background: var(--green);
+  color: #fffdf4;
+  font-weight: 600;
+}
+
+/* ---- layout ---- */
+
+.view { max-width: 1180px; margin: 0 auto; padding: 26px 28px 10px; }
+
+.pagehead { margin-bottom: 20px; }
+.pagehead h1 { font-size: 34px; margin: 0 0 4px; color: var(--green-deep); }
+.pagehead .lede { margin: 0; color: var(--ink-soft); font-size: 16.5px; max-width: 68ch; }
+.pagehead .dateline {
+  font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--brass); font-weight: 700; margin-bottom: 6px;
+}
+
+.grid { display: grid; gap: 18px; }
+.grid.kpis { grid-template-columns: repeat(4, 1fr); }
+.grid.two { grid-template-columns: 1.55fr 1fr; }
+.grid.two-even { grid-template-columns: 1fr 1fr; }
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: 0 1px 0 rgba(38, 51, 31, 0.05);
+}
+.panel h2 {
+  font-size: 20px; margin: 0 0 4px; color: var(--green-deep);
+  border-bottom: 3px double var(--rule);
+  padding-bottom: 8px;
+}
+.panel h3 { font-size: 16.5px; margin: 14px 0 6px; color: var(--green-deep); }
+.panel .panel-note { color: var(--ink-soft); font-size: 14px; margin: 6px 0 12px; }
+.panel-link { font-size: 14.5px; font-weight: 600; }
+
+/* ---- KPI cards ---- */
+
+.kpi {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--green);
+  border-radius: var(--radius);
+  padding: 14px 18px 12px;
+}
+.kpi.brass { border-top-color: var(--brass); }
+.kpi.red { border-top-color: var(--red); }
+.kpi-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.13em; color: var(--ink-soft); font-weight: 700; }
+.kpi-value { font-size: 31px; font-weight: 700; color: var(--green-deep); line-height: 1.15; }
+.kpi.red .kpi-value { color: var(--red); }
+.kpi-note { font-size: 13.5px; color: var(--ink-soft); }
+
+/* ---- stamps, chips, bars ---- */
+
+.stamp {
+  display: inline-block;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+  border: 2px solid var(--green); color: var(--green);
+  border-radius: 4px; padding: 1px 7px; transform: rotate(-2deg);
+  white-space: nowrap;
+}
+.stamp.red { border-color: var(--red); color: var(--red); }
+.stamp.grey { border-color: var(--ink-soft); color: var(--ink-soft); }
+
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+
+.planbar {
+  display: inline-block; vertical-align: middle;
+  width: 110px; height: 9px; border-radius: 99px;
+  background: var(--panel-alt); border: 1px solid var(--rule);
+  overflow: hidden;
+}
+.planbar-fill { display: block; height: 100%; background: var(--sage); }
+.planbar.over .planbar-fill { background: var(--red); }
+.planbar-note { font-size: 12.5px; color: var(--ink-soft); margin-left: 8px; }
+
+.progress {
+  height: 14px; border-radius: 99px; background: var(--panel-alt);
+  border: 1px solid var(--rule); overflow: hidden;
+}
+.progress-fill { height: 100%; background: var(--green); }
+
+/* ---- tables ---- */
+
+.table-scroll { overflow-x: auto; }
+table.ledger { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.ledger th {
+  text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--ink-soft); border-bottom: 2px solid var(--rule-dark); padding: 6px 8px;
+}
+table.ledger td { padding: 7px 8px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+table.ledger td.num, table.ledger th.num { text-align: right; }
+table.ledger tr.total td { border-top: 2px solid var(--rule-dark); border-bottom: none; font-weight: 700; }
+table.ledger tr.subtotal td { background: var(--panel-alt); font-weight: 700; }
+table.ledger tr.over td .over-figure { color: var(--red); font-weight: 700; }
+
+/* ---- charts ---- */
+
+.chart { width: 100%; height: auto; display: block; }
+.chart-axis { stroke: var(--rule-dark); stroke-width: 1.5; }
+.chart-label { font-size: 13px; fill: var(--ink); font-weight: 600; }
+.chart-sublabel { font-size: 11.5px; fill: var(--ink-soft); }
+.chart-centre-top { font-size: 12px; fill: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.1em; }
+.chart-centre-value { font-size: 24px; fill: var(--green-deep); font-weight: 700; font-family: Georgia, serif; }
+.bar-income { fill: var(--sage); }
+.bar-spent { fill: var(--brass); }
+.line-current { fill: none; stroke: var(--ink-soft); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.line-scenario { fill: none; stroke: var(--green); stroke-width: 3.5; }
+.dot-current { fill: var(--ink-soft); }
+.dot-scenario { fill: var(--green); }
+.chart-endlabel { font-size: 14px; font-weight: 700; }
+.chart-endlabel.current { fill: var(--ink-soft); }
+.chart-endlabel.scenario { fill: var(--green); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--ink-soft); margin-top: 8px; }
+.donut-wrap { display: grid; grid-template-columns: 220px 1fr; gap: 8px 20px; align-items: center; }
+.donut-legend { list-style: none; margin: 0; padding: 0; font-size: 14.5px; }
+.donut-legend li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px dotted var(--rule); }
+.donut-legend .amt { font-weight: 600; }
+
+/* ---- forms & planner ---- */
+
+label.field { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); margin-bottom: 4px; }
+
+input[type="number"], input[type="text"], select {
+  font: inherit; font-size: 15px; color: var(--ink);
+  background: #fff; border: 1px solid var(--rule-dark); border-radius: 6px;
+  padding: 6px 9px;
+}
+input[type="number"] { width: 104px; text-align: right; }
+input[type="text"] { width: 100%; }
+input:focus, select:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
+
+input[type="range"] { width: 100%; accent-color: var(--green); }
+
+button, .button {
+  font: inherit; font-size: 14.5px; font-weight: 600;
+  background: var(--green); color: #fffdf4; border: 1px solid var(--green-deep);
+  border-radius: 7px; padding: 8px 15px; cursor: pointer; text-decoration: none;
+  display: inline-block;
+}
+button:hover, .button:hover { background: var(--green-deep); }
+button.ghost { background: transparent; color: var(--green); border-color: var(--rule-dark); }
+button.ghost:hover { background: var(--panel-alt); }
+button.small { padding: 4px 10px; font-size: 13.5px; }
+button.danger { background: transparent; color: var(--red); border-color: var(--red); }
+button.danger:hover { background: #f7e3dc; }
+
+.planner-cat { margin-bottom: 20px; }
+.planner-cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.planner-cat-head h3 { margin: 0; font-size: 17.5px; }
+.kind-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.row-actions { white-space: nowrap; }
+.icon-btn {
+  background: transparent; border: 1px solid var(--rule-dark); color: var(--ink-soft);
+  border-radius: 6px; padding: 2px 8px; font-size: 13px; cursor: pointer;
+}
+.icon-btn:hover { color: var(--red); border-color: var(--red); background: #f7e3dc; }
+
+.verdict {
+  border: 2px solid var(--green); border-radius: var(--radius);
+  background: #eef3e2; padding: 14px 18px; font-size: 16.5px;
+}
+.verdict strong { color: var(--green-deep); }
+.verdict.warn { border-color: var(--brass); background: #faf0da; }
+
+.slider-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 9px 0; border-bottom: 1px dotted var(--rule); }
+.slider-row .slider-value { font-weight: 700; font-size: 16px; min-width: 92px; text-align: right; }
+.slider-row p { grid-column: 1 / -1; margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+
+/* ---- goals & bills ---- */
+
+.goal-card .goal-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.goal-card h3 { margin: 0; font-size: 18px; border: none; padding: 0; }
+.goal-figures { display: flex; gap: 22px; flex-wrap: wrap; margin: 10px 0; }
+.goal-figures .figure { font-size: 21px; font-weight: 700; color: var(--green-deep); }
+.goal-figures .fig-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-soft); font-weight: 700; }
+.goal-note { font-size: 14px; color: var(--ink-soft); }
+
+.due-strip { display: flex; gap: 10px; flex-wrap: wrap; }
+.due-chip {
+  border: 1px solid var(--rule-dark); border-radius: 8px; background: var(--panel);
+  padding: 8px 12px; font-size: 14px; min-width: 128px;
+}
+.due-chip .due-day { font-family: Georgia, serif; font-size: 19px; font-weight: 700; color: var(--green-deep); }
+.due-chip.soon { border-color: var(--red); }
+.due-chip.soon .due-day { color: var(--red); }
+
+/* ---- lists ---- */
+
+.plain-list { list-style: none; margin: 0; padding: 0; }
+.plain-list li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px dotted var(--rule); font-size: 15px; }
+.plain-list li:last-child { border-bottom: none; }
+.plain-list .sub { display: block; font-size: 13px; color: var(--ink-soft); }
+.plain-list .amt { font-weight: 700; white-space: nowrap; }
+.amt.neg { color: var(--red); }
+.amt.pos { color: var(--green); }
+
+.tip { border-left: 4px solid var(--brass); padding: 4px 0 4px 14px; margin: 14px 0; }
+.tip h3 { margin: 0 0 2px; border: none; padding: 0; }
+.tip p { margin: 0; font-size: 15px; }
+
+.colophon {
+  max-width: 1180px; margin: 26px auto 0; padding: 16px 28px 30px;
+  border-top: 3px double var(--rule-dark); color: var(--ink-soft); font-size: 14px;
+}
+.colophon-nav a { color: var(--green); }
+
+/* ---- phone ---- */
+
+@media (max-width: 900px) {
+  .grid.kpis { grid-template-columns: repeat(2, 1fr); }
+  .grid.two, .grid.two-even, .grid.three { grid-template-columns: 1fr; }
+  .donut-wrap { grid-template-columns: 1fr; justify-items: center; }
+  .donut-legend { width: 100%; }
+}
+
+@media (max-width: 680px) {
+  .view { padding: 18px 15px 6px; }
+  .masthead { padding: 13px 15px 10px; }
+  .brand-name { font-size: 22px; }
+  .mainnav a { padding: 6px 10px; font-size: 14px; }
+  .pagehead h1 { font-size: 27px; }
+  .kpi-value { font-size: 25px; }
+  input[type="number"] { width: 88px; }
+  .planbar { width: 74px; }
+}
