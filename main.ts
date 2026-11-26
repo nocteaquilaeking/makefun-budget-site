@@ -46,6 +46,19 @@ if (existsSync(join(repoRoot, 'screenshots'))) {
   cpSync(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
 }
 
+// The gate refuses fewer than 3 or more than 4 screenshots, so say
+// so here — before the dossier is written — instead of handing the
+// scorer an entry it would refuse.
+const shotCount = readdirSync(join(outDir, 'screenshots')).filter(
+  (name) => !name.startsWith('.'),
+).length;
+if (shotCount < 3 || shotCount > 4) {
+  throw new Error(
+    `hearth-and-ledger: expected 3 or 4 screenshots, found ${shotCount} — ` +
+    `take the shots in shots.json first`,
+  );
+}
+
 writeFileSync(join(outDir, 'dossier.json'), buildDossier(outDir, DOSSIER_LIMITS));
 
 // ---- verify the hand-in, writing nothing -------------------------

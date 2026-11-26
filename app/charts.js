@@ -48,7 +48,9 @@ export function donutChart(segments, centreLabel) {
 }
 
 // Grouped bars: for each month, income (sage) against spending
-// (brass), with the saved amount noted under the month name.
+// (brass), with the saved amount noted under the month name. The
+// bar width adapts to the number of months, so a full year of
+// groups never crowds its neighbours.
 export function trendChart(history) {
   const width = 640;
   const height = 250;
@@ -56,7 +58,7 @@ export function trendChart(history) {
   const top = 18;
   const max = Math.max(...history.map((row) => Math.max(row.income, row.spent))) * 1.08;
   const groupWidth = width / history.length;
-  const barWidth = 26;
+  const barWidth = Math.min(26, (groupWidth - 9) / 2);
   const scale = (value) => (value / max) * (base - top);
   const parts = [
     `<line x1="0" y1="${base}" x2="${width}" y2="${base}" class="chart-axis"/>`,
@@ -69,10 +71,10 @@ export function trendChart(history) {
       `<rect x="${(gx - barWidth - 3).toFixed(1)}" y="${(base - incomeHeight).toFixed(1)}" width="${barWidth}" height="${incomeHeight.toFixed(1)}" class="bar-income"><title>${row.month} income ${money(row.income)}</title></rect>`,
       `<rect x="${(gx + 3).toFixed(1)}" y="${(base - spentHeight).toFixed(1)}" width="${barWidth}" height="${spentHeight.toFixed(1)}" class="bar-spent"><title>${row.month} spent ${money(row.spent)}</title></rect>`,
       `<text x="${gx}" y="${base + 18}" class="chart-label" text-anchor="middle">${row.month}</text>`,
-      `<text x="${gx}" y="${base + 34}" class="chart-sublabel" text-anchor="middle">saved ${money(row.saved)}</text>`,
+      `<text x="${gx}" y="${base + 34}" class="chart-sublabel" text-anchor="middle">${money(row.saved)}</text>`,
     );
   });
-  return `<svg viewBox="0 0 ${width} ${height}" class="chart trend" role="img" aria-label="Income against spending for the last six months">${parts.join('')}</svg>`;
+  return `<svg viewBox="0 0 ${width} ${height}" class="chart trend" role="img" aria-label="Income against spending for the last twelve months">${parts.join('')}</svg>`;
 }
 
 // Two cumulative lines over 12 months: savings under the current

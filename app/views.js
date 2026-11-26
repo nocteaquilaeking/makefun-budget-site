@@ -131,8 +131,8 @@ export function renderOverview(state) {
 
   <section class="grid two" style="margin-top:18px">
     <div class="panel">
-      <h2>Six months of the book</h2>
-      <p class="panel-note">Income against spending since June. July ran hot (the holiday); the line
+      <h2>A year of the book</h2>
+      <p class="panel-note">Income against spending over the last twelve months. July ran hot (the holiday); the line
       that matters is the gap — what stayed in the bank.</p>
       ${trendChart(HISTORY)}
       <div class="legend"><span><span class="dot" style="background:#6d8f3f"></span>Income</span><span><span class="dot" style="background:#c98a2d"></span>Spent</span><span>Saved is noted under each month</span></div>
@@ -250,7 +250,7 @@ export function renderGuide(state) {
       <h3>Month-end, three questions</h3>
       <p>On the last evening of the month: What surprised us? What did we plan that never happened?
       What gets one line bigger or smaller next month? The answers become next month's plan —
-      which is why this book keeps six months of history on the Overview page.</p>
+      which is why this book keeps a year of history on the Overview page.</p>
     </div>
   </section>`;
 }

@@ -8,13 +8,14 @@
 
 What's inside:
 
-- **Overview** — the month at a glance: money in, spent so far ($4,885 of the $5,325 plan at day 26), left to spend, and what was saved on payday; a spending donut, the plan category by category with progress bars and a red OVER PLAN stamp where a category runs hot, the next bills out, goal progress, six months of history, and recent activity.
+- **Overview** — the month at a glance: money in, spent so far ($4,885 of the $5,325 plan at day 26), left to spend, and what was saved on payday; a spending donut, the plan category by category with progress bars and a red OVER PLAN stamp where a category runs hot, the next bills out, goal progress, a full year of history, and recent activity.
 - **Planner** — the book itself. Edit any planned or spent amount, rename lines, add and remove income sources, transfers and budget lines; totals, bars, stamps and the unassigned cushion update on the spot, and edits persist in the browser.
 - **What-if studio** — three levers (trim dining, trim groceries, extra income) that re-price the year live: extra saved per month and per year, a new emergency-fund finish date, and a 12-month projection chart of plan against scenario.
 - **Savings goals** — four named pots (emergency fund, a Lisbon holiday, a washing machine, a birthdays fund) with progress, finish dates that move when you change a contribution, one-off top-ups, and a working add-a-goal form.
 - **Bills calendar** — the nine fixed dates money leaves, in due order, with what's still to go out and mark-paid toggles the book remembers.
 - **Money guide** — the household's method, checked against its own live numbers: a computed 50/30/20 split, an emergency-fund meter in months of essentials, a subscription audit, and the tips the data itself raises this month.
 - **A printed-ledger identity** — cream paper, deep green ink, brass rules, red ink for trouble, serif display type and tabular numerals — and a phone layout that stays readable at 390 px.
+- **A full year of the book** — twelve months of income, spending and saving on the Overview, so the trend is a year, not a snapshot.
 
 Fast and self-contained: the whole app is 9 files, no framework, no network calls, works fully offline; state lives in `localStorage` on the visitor's own device.
 

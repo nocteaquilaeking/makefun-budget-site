@@ -3,7 +3,7 @@
 // Everything the site opens with lives here: the Hartley household,
 // their November 2026 plan (income, budget lines by category, the
 // savings transfers, the recurring bills and the savings goals), the
-// recent transactions for the overview, and six months of history for
+// recent transactions for the overview, and twelve months of history for
 // the trend chart. The figures are one consistent set: category
 // totals, bill amounts and goal contributions all tie back to the
 // same lines, so every page of the site tells the same story.
@@ -190,9 +190,16 @@ export const TRANSACTIONS = [
   { date: '18 Nov', label: 'Transfer to emergency fund', category: 'Savings', amount: -350.0 },
 ];
 
-// Six months of the book so far, for the overview trend chart.
-// November is the live plan: its spent figure is the plan total.
+// Twelve months of the book so far, for the overview trend chart.
+// November is the live plan: its spent figure is the plan total,
+// and its saved figure is the month's payday transfers.
 export const HISTORY = [
+  { month: 'Dec', income: 6590, spent: 5920, saved: 720 },
+  { month: 'Jan', income: 6310, spent: 5340, saved: 690 },
+  { month: 'Feb', income: 6470, spent: 5510, saved: 750 },
+  { month: 'Mar', income: 6470, spent: 5690, saved: 810 },
+  { month: 'Apr', income: 6590, spent: 5420, saved: 780 },
+  { month: 'May', income: 6470, spent: 5380, saved: 840 },
   { month: 'Jun', income: 6310, spent: 5480, saved: 690 },
   { month: 'Jul', income: 6470, spent: 5905, saved: 565 },
   { month: 'Aug', income: 6470, spent: 5240, saved: 810 },
